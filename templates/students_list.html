@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Список учеников{% endblock %}
+{% block content %}
+<h1>Список учеников</h1>
+<ul>
+  {% for student in object_list %}
+    <li>
+      <strong>{{ student.name }}</strong>
+      <br>Преподаватели:
+      {% for t in student.teachers.all %}
+        {{ t.name }} {{ t.subject }}{% if not forloop.last %}, {% endif %}
+      {% empty %}
+        не назначены
+      {% endfor %}
+    </li>
+  {% empty %}
+    <li>В базе пока нет учеников</li>
+  {% endfor %}
+</ul>
+{% endblock %}

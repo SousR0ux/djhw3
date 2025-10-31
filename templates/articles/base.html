@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Новости{% endblock %}</title>
+
+  <!-- Bootstrap 4.6 CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N"
+    crossorigin="anonymous"
+  >
+  <style>
+    /* чуть-чуть отступов, чтобы было похоже на макет */
+    .card { margin-bottom: 1.5rem; }
+    .badge { margin-right: .35rem; }
+  </style>
+</head>
+<body class="bg-light">
+  <div class="container my-4">
+    <h5 class="navbar navbar-dark bg-dark text-white px-3 py-2 rounded">Будь в курсе событий</h5>
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
